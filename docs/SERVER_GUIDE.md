@@ -27,6 +27,9 @@ ignore the `mods/` folder. With an Underdeep world, Paper stops at startup with
 Underdeep's world generator. Switch the host's server type or JAR to Fabric 1.21.1 (Loader 0.17.3 or newer). On a
 Fabric server, use the Fabric version of Simple Voice Chat in `mods/`, not the Bukkit plugin in `plugins/`.
 
+Do **not** put Distant Horizons on the server together with Chunky: the two crash the server when a world is created
+(UD-010, also on vanilla worlds). Players can still use DH on their own clients.
+
 ## 2. Memory and JVM flags
 - A host limit of "10 GB" usually covers the whole process. Give the Java heap about 7–8 GB and leave the rest for
   metaspace, threads, direct buffers (networking, voice chat) and the OS.

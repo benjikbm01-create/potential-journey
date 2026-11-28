@@ -66,6 +66,12 @@ Not driven in these runs:
 - Ping Wheel pings.
 - Sound Physics effects (no audio device).
 
+**Distant Horizons + Chunky on the same server crash it** (tested 2026-11-28, DH 3.3.3 + Chunky 1.4.23, also on a
+plain vanilla world, so the cause is in those two mods, not Underdeep): the first chunk load before the server has finished starting makes DH's Chunky
+integration call `ChunkyProvider.get()` before Chunky is initialised (`IllegalStateException: Chunky is not loaded`).
+Never put both on the server; keep Chunky on the server and DH (if wanted) on clients only. Earlier groups never
+combined them (B/E had Chunky, F had DH), so this was missed.
+
 **Distant Horizons:** if used, set Generation Mode to `PRE_EXISTING_ONLY`, so it never runs Underdeep's expensive
 generator far from players.
 - **Not testable here:**
