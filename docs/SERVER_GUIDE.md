@@ -21,6 +21,12 @@ Spark.
 
 Every player needs the same Underdeep version and Fabric API. Client-only mods are optional per player.
 
+**The server must run Fabric.** Paper, Spigot, Purpur and other Bukkit-based servers cannot load Fabric mods; they
+ignore the `mods/` folder. With an Underdeep world, Paper stops at startup with
+`Failed to load datapacks … No key dimensions in MapLike[{}]; No key seed in MapLike[{}]` because it does not know
+Underdeep's world generator. Switch the host's server type or JAR to Fabric 1.21.1 (Loader 0.17.3 or newer). On a
+Fabric server, use the Fabric version of Simple Voice Chat in `mods/`, not the Bukkit plugin in `plugins/`.
+
 ## 2. Memory and JVM flags
 - A host limit of "10 GB" usually covers the whole process. Give the Java heap about 7–8 GB and leave the rest for
   metaspace, threads, direct buffers (networking, voice chat) and the OS.
