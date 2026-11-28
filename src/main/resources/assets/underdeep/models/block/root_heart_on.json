@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "root_heart_on",
-  "north": "root_heart_on",
-  "south": "root_heart_on",
-  "east": "root_heart_on",
-  "west": "root_heart_on",
-  "up": "root_heart_on",
-  "down": "root_heart_on"
+  "particle": "underdeep:block/root_heart_on",
+  "north": "underdeep:block/root_heart_on",
+  "south": "underdeep:block/root_heart_on",
+  "east": "underdeep:block/root_heart_on",
+  "west": "underdeep:block/root_heart_on",
+  "up": "underdeep:block/root_heart_on",
+  "down": "underdeep:block/root_heart_on"
  }
 }

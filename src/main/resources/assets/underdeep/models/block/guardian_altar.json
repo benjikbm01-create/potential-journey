@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "guardian_altar",
-  "north": "guardian_altar",
-  "south": "guardian_altar",
-  "east": "guardian_altar",
-  "west": "guardian_altar",
-  "up": "guardian_altar",
-  "down": "guardian_altar"
+  "particle": "underdeep:block/guardian_altar",
+  "north": "underdeep:block/guardian_altar",
+  "south": "underdeep:block/guardian_altar",
+  "east": "underdeep:block/guardian_altar",
+  "west": "underdeep:block/guardian_altar",
+  "up": "underdeep:block/guardian_altar",
+  "down": "underdeep:block/guardian_altar"
  }
 }

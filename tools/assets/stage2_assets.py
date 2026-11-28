@@ -1434,6 +1434,9 @@ def main():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "textures"))
     import remake
     remake.main()
+    import check_models  # UD-009: no model may reference a missing texture
+    if check_models.main():
+        sys.exit("broken model references (see MODEL CHECK lines)")
     print(f"stage 2 assets: {len(LANG)} names, {len(TOOLTIPS)} hints, {len(TAGS)} tag files")
 
 

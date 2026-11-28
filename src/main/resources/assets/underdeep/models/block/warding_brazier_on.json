@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "warding_brazier_on",
-  "north": "warding_brazier_on",
-  "south": "warding_brazier_on",
-  "east": "warding_brazier_on",
-  "west": "warding_brazier_on",
-  "up": "warding_brazier_on",
-  "down": "warding_brazier_on"
+  "particle": "underdeep:block/warding_brazier_on",
+  "north": "underdeep:block/warding_brazier_on",
+  "south": "underdeep:block/warding_brazier_on",
+  "east": "underdeep:block/warding_brazier_on",
+  "west": "underdeep:block/warding_brazier_on",
+  "up": "underdeep:block/warding_brazier_on",
+  "down": "underdeep:block/warding_brazier_on"
  }
 }

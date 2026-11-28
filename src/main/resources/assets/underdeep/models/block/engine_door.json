@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "engine_door",
-  "north": "engine_door",
-  "south": "engine_door",
-  "east": "engine_door",
-  "west": "engine_door",
-  "up": "engine_door",
-  "down": "engine_door"
+  "particle": "underdeep:block/engine_door",
+  "north": "underdeep:block/engine_door",
+  "south": "underdeep:block/engine_door",
+  "east": "underdeep:block/engine_door",
+  "west": "underdeep:block/engine_door",
+  "up": "underdeep:block/engine_door",
+  "down": "underdeep:block/engine_door"
  }
 }

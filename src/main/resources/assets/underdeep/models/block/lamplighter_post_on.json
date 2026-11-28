@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "lamplighter_post_on",
-  "north": "lamplighter_post_on",
-  "south": "lamplighter_post_on",
-  "east": "lamplighter_post_on",
-  "west": "lamplighter_post_on",
-  "up": "lamplighter_post_on",
-  "down": "lamplighter_post_on"
+  "particle": "underdeep:block/lamplighter_post_on",
+  "north": "underdeep:block/lamplighter_post_on",
+  "south": "underdeep:block/lamplighter_post_on",
+  "east": "underdeep:block/lamplighter_post_on",
+  "west": "underdeep:block/lamplighter_post_on",
+  "up": "underdeep:block/lamplighter_post_on",
+  "down": "underdeep:block/lamplighter_post_on"
  }
 }

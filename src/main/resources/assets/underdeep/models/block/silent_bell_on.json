@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "silent_bell_on",
-  "north": "silent_bell_on",
-  "south": "silent_bell_on",
-  "east": "silent_bell_on",
-  "west": "silent_bell_on",
-  "up": "silent_bell_on",
-  "down": "silent_bell_on"
+  "particle": "underdeep:block/silent_bell_on",
+  "north": "underdeep:block/silent_bell_on",
+  "south": "underdeep:block/silent_bell_on",
+  "east": "underdeep:block/silent_bell_on",
+  "west": "underdeep:block/silent_bell_on",
+  "up": "underdeep:block/silent_bell_on",
+  "down": "underdeep:block/silent_bell_on"
  }
 }

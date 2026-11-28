@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "engine_coil_off",
-  "north": "engine_coil_off",
-  "south": "engine_coil_off",
-  "east": "engine_coil_off",
-  "west": "engine_coil_off",
-  "up": "engine_coil_off",
-  "down": "engine_coil_off"
+  "particle": "underdeep:block/engine_coil_off",
+  "north": "underdeep:block/engine_coil_off",
+  "south": "underdeep:block/engine_coil_off",
+  "east": "underdeep:block/engine_coil_off",
+  "west": "underdeep:block/engine_coil_off",
+  "up": "underdeep:block/engine_coil_off",
+  "down": "underdeep:block/engine_coil_off"
  }
 }

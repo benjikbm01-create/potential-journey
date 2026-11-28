@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "conductor_pylon_on",
-  "north": "conductor_pylon_on",
-  "south": "conductor_pylon_on",
-  "east": "conductor_pylon_on",
-  "west": "conductor_pylon_on",
-  "up": "conductor_pylon_on",
-  "down": "conductor_pylon_on"
+  "particle": "underdeep:block/conductor_pylon_on",
+  "north": "underdeep:block/conductor_pylon_on",
+  "south": "underdeep:block/conductor_pylon_on",
+  "east": "underdeep:block/conductor_pylon_on",
+  "west": "underdeep:block/conductor_pylon_on",
+  "up": "underdeep:block/conductor_pylon_on",
+  "down": "underdeep:block/conductor_pylon_on"
  }
 }

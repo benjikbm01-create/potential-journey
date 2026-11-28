@@ -65,6 +65,8 @@ def item_flat(name, texture=None, handheld=False):
 
 
 def cube(name, side, top=None, bottom=None, front=None):
+    # Bare texture names would resolve to minecraft:<name> (missing texture); namespace them.
+    side, top, bottom, front = (t if t is None or ":" in t else f"{NS}:block/{t}" for t in (side, top, bottom, front))
     tx = {"particle": side, "north": front or side, "south": side, "east": side, "west": side, "up": top or side, "down": bottom or top or side}
     model(name, {"parent": "minecraft:block/cube", "textures": tx})
 
