@@ -246,6 +246,7 @@ public final class Stage10Checks {
         z.refreshPositionAndAngles(base.getX() + 0.5, base.getY(), base.getZ() + 1.5, 180, 0);
         w.spawnEntity(z);
         p.setHealth(20);
+        p.timeUntilRegen = 0;
         boolean hit = p.damage(w.getDamageSources().mobAttack(z), 4);
         r.check("no dodge invulnerability: an ordinary attack lands, stamina untouched", hit && st.stamina == 100,
                 "attack landed " + hit + ", stamina " + st.stamina);
