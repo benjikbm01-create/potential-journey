@@ -21,7 +21,7 @@ import java.util.WeakHashMap;
 /**
  * The reusable Stage 10 fighting behaviour of creatures (replaces vanilla's instant melee for species that attack).
  * Every attack goes through approach → telegraph (posture, sound, particles) → strike (server hit check at that
- * moment: a dodged or out-of-reach target is simply missed) → recovery (the creature's punish window). Archetype
+ * moment: a target that stepped aside or out of reach is simply missed) → recovery (the creature's punish window). Archetype
  * parameters make the same machinery read very differently: skirmishers bite and back off, stalkers circle and
  * pounce, chargers warn and rush in a straight line (and daze themselves on walls), bruisers telegraph slow ground
  * slams, swoopers dive from above, spitters keep their distance, defenders turn their armoured front to you, pack
@@ -260,7 +260,7 @@ public final class CombatGoal extends Goal {
                 }
             }
         }
-        // the strike lands only if the target is still in reach and in front now (dodging or stepping back works)
+        // the strike lands only if the target is still in reach and in front now (stepping aside or back works)
         boolean front = dir.dotProduct(c.getRotationVector().multiply(1, 0, 1).normalize()) > 0.2 || a.lunge > 0;
         if (Math.sqrt(c.squaredDistanceTo(t)) <= reach(t) + (a.lunge > 0.5 ? 1.5 : 0.3) && front) {
             hit(t, heavy ? 1.7 : 1.0, heavy ? 0.7 : 0.3);

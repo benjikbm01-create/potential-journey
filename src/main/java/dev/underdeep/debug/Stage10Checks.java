@@ -239,19 +239,16 @@ public final class Stage10Checks {
         floor(w, base, 10);
         p.refreshPositionAndAngles(base.getX() + 0.5, base.getY(), base.getZ() + 0.5, 0, 0);
         p.setOnGround(true);
-        // dodge: stamina cost and invulnerability against an attack, not against a fall
+        // the dodge dash was removed (D-092): an ordinary attack always lands and costs no stamina
         Combat.State st = Combat.of(p);
         st.stamina = 100;
-        Combat.dodge(p, 1, 0);
-        float afterDodge = st.stamina;
         ZombieEntity z = EntityType.ZOMBIE.create(w);
         z.refreshPositionAndAngles(base.getX() + 0.5, base.getY(), base.getZ() + 1.5, 180, 0);
         w.spawnEntity(z);
         p.setHealth(20);
-        boolean hitDuringDodge = p.damage(w.getDamageSources().mobAttack(z), 4);
-        boolean fallDuringDodge = p.damage(w.getDamageSources().fall(), 1);
-        r.check("dodge: costs stamina, avoids an attack during its window, not a fall", afterDodge < 100 && !hitDuringDodge && fallDuringDodge,
-                "stamina " + afterDodge + ", attack landed " + hitDuringDodge + ", fall landed " + fallDuringDodge);
+        boolean hit = p.damage(w.getDamageSources().mobAttack(z), 4);
+        r.check("no dodge invulnerability: an ordinary attack lands, stamina untouched", hit && st.stamina == 100,
+                "attack landed " + hit + ", stamina " + st.stamina);
         // stamina regenerates (ticked like a connected player)
         st.stamina = 40;
         for (int i = 0; i < 80; i++) {

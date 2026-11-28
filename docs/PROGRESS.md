@@ -254,7 +254,7 @@ See `docs/CAVES.md`, `docs/COMBAT.md` (public) and private design material. Need
 |---|---|---|
 | Secondary passages (3 size classes), intermediate chambers, side branches; spiral descent caves; spiral shafts | done | model + generated-block survival walks; +2 % chunk fill cost |
 | Version-aware terrain (old worlds keep their terrain) | done | |
-| Combat: stamina, dodge, heavy attacks, shield/weapon parry, counters, stagger, 10 weapon styles, HUD | done | server paths self-tested; feel not hands-on |
+| Combat: stamina, heavy attacks (dodge removed in 0.12.4, D-092), shield/weapon parry, counters, stagger, 10 weapon styles, HUD | done | server paths self-tested; feel not hands-on |
 | 15 creature behaviour archetypes with telegraphs and recovery | done | self-tested (accelerated) |
 | Guardian framework, 13 guardians (3 early, 4 mid, 3 late, 2 secret, 1 final), lairs, arenas, rigs | done | all 13 fought to defeat by the harness |
 | Encounters: awakening, scaling, downed/revive, reset, arena protection, persistent claims | done | self-tested |

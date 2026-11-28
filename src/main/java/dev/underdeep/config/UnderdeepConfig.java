@@ -213,14 +213,11 @@ public final class UnderdeepConfig {
 
     /** Stage 10 player combat (all server-side). */
     public static final class Combat {
-        /** Master switch for stamina, dodge, heavy attacks, parries, counters and stagger (vanilla combat stays). */
+        /** Master switch for stamina, heavy attacks, parries, counters and stagger (vanilla combat stays). */
         public boolean enabled = true;
-        public boolean dodge = true;
         public boolean heavyAttacks = true;
         /** Right-click with a melee weapon (no shield in the off hand) to parry. Shields always parry when raised in time. */
         public boolean weaponParry = true;
-        public double dodgeStamina = 22;
-        public int dodgeInvulnerableTicks = 7;
         /** Parry window in ticks (20 = 1 s); latency compensation adds up to 4 ticks for high ping. */
         public int parryWindowTicks = 6;
         public boolean latencyCompensation = true;
@@ -229,7 +226,7 @@ public final class UnderdeepConfig {
         public double shieldStaminaPerDamage = 4;
         /** Multiplier of heavy-attack wind-up times (1 = designed). */
         public double heavyWindupScale = 1.0;
-        /** Combat assistance: wider dodge and parry windows (and longer boss telegraphs). */
+        /** Combat assistance: wider parry windows (and longer boss telegraphs). */
         public boolean assist = false;
         /** Creatures fight with telegraphed, archetype-specific attacks (false: vanilla instant melee). */
         public boolean enemyBehaviours = true;

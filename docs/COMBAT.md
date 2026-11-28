@@ -5,14 +5,12 @@ Public, spoiler-free. Guardian identities, appearances, locations, mechanics, re
 
 ## 1. Player combat (`combat/`)
 Layered on vanilla combat (attack cooldown, shields, armour, enchantments, durability, health unchanged). Everything
-that matters is decided on the server; clients send intents only (`underdeep:combat_dodge` with a clamped movement
-vector, `underdeep:combat_heavy`) and receive `underdeep:combat_hud` (stamina, flags) and `underdeep:combat_windup`
+that matters is decided on the server; clients send intents only (`underdeep:combat_heavy`) and receive `underdeep:combat_hud` (stamina, flags) and `underdeep:combat_windup`
 (animation).
-- **Stamina** 0–100: only dodge (22), heavy attacks (16–32 by style), weapon parry (10) and shield blocks
+- **Stamina** 0–100: only heavy attacks (16–32 by style), weapon parry (10) and shield blocks
   (≈4 per blocked damage) spend it; regenerates ≈22/s after 0.6 s (×1.25 well fed, ×0.5 hungry). Guard breaks at 0.
-- **Dodge** (Left Alt): grounded dash (velocity, normal collision: no clipping), 7 ticks of invulnerability against
-  attacks/projectiles/explosions (not falls, fire, hazards, aura zones), 14-tick cooldown, no dodge during a wind-up.
-  Avoiding a blow opens a counter.
+- **Dodge: removed** (D-092, owner's request: too strong). Telegraphed blows are avoided by moving out of reach or
+  aside during the wind-up, blocking or parrying. Only a successful parry opens a counter now.
 - **Heavy attack** (sneak + attack with a melee weapon at ≥80 % charge; sneak-mining still mines): server-timed
   wind-up (movement −55 %), server hit detection in the style's shape, vanilla attack pipeline ×multiplier, recovery.
   A solid hit during the wind-up interrupts it.
@@ -25,7 +23,7 @@ vector, `underdeep:combat_heavy`) and receive `underdeep:combat_hud` (stamina, f
 - **Styles** (10, `WeaponStyle`): sword, dagger (back/staggered +50 %), greatsword (wide sweep), spear (lunging line
   thrust), warhammer (360° slam, best guard break), battleaxe (shield disable, armour bonus), mace (stagger, armour
   bonus), bow (drawn shots stagger), crossbow, shield.
-- Config `combat`: enabled, dodge, heavyAttacks, weaponParry, dodgeStamina, dodgeInvulnerableTicks, parryWindowTicks,
+- Config `combat`: enabled, heavyAttacks, weaponParry, parryWindowTicks,
   latencyCompensation, counterWindowTicks, staminaRegenPerSecond, shieldStaminaPerDamage, heavyWindupScale, assist,
   mobStagger, enemyBehaviours.
 
@@ -43,7 +41,7 @@ recovery. Bounded: path updates ≤ every 10 ticks, pack queries every 40, no wo
 - Framework: `BossEntity` (move state machine idle → wind-up → active → recovery; poise/stagger; phases at health
   thresholds with a short transition; defeat sequence; leash back to its lair; ranged answers to unreachable players,
   no teleporting players), `Brain` per guardian (moves, phases, devices, weak points), `BossProjectile`, `BossDamage`
-  kinds (strike: block/parry; sweep: block; crush: dodge; spell: block/deflect; aura: step out), shared helpers for
+  kinds (strike: block/parry; sweep: block; crush: move away; spell: block/deflect; aura: step out), shared helpers for
   cones, circles, lines, jumpable ground waves, delayed telegraphed zones, channelled arena devices.
 - Encounters (`Encounters`): awakening at an altar (confirm twice; some need an offering); participants = players in
   the arena; scaling fixed at awakening (health ×(1 + 0.55 per extra player), damage ×(1 + 0.08)), rising only for

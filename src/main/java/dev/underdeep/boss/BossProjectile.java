@@ -25,8 +25,8 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 /**
- * Boss projectiles: slow and visible (a shield blocks them, a raised shield in time deflects them, dodging avoids
- * them). Kinds differ in look, speed, homing and side effect. Bounded: each lives at most a few seconds.
+ * Boss projectiles: slow and visible (a shield blocks them, a raised shield in time deflects them, stepping aside
+ * avoids them). Kinds differ in look, speed, homing and side effect. Bounded: each lives at most a few seconds.
  */
 public class BossProjectile extends ThrownItemEntity {
     public enum Kind {

@@ -2539,15 +2539,14 @@
    "keys": [
     "combat",
     "fight",
-    "dodge",
     "heavy",
     "parry",
     "stamina",
     "controls"
    ],
    "body": [
-    "Ordinary attacks work as always. On top of them: DODGE (Left Alt) dashes in the direction you are moving (backwards if standing still) and for a moment blows cannot touch you. HEAVY ATTACK: sneak and attack with a melee weapon when it is fully charged \u2014 a slower, committed blow whose shape depends on the weapon. PARRY: raise your shield just as a blow lands, or right-click with a melee weapon when you have no shield in your off hand.",
-    "Stamina (the gold bar above your hunger, shown when not full) is spent only by dodging, heavy attacks, weapon parries and blocking hits with a shield. Walking, sprinting, mining and building never use it, and it refills quickly when you pause. Being well fed refills it faster; going hungry slows it."
+    "Ordinary attacks work as always. On top of them: HEAVY ATTACK: sneak and attack with a melee weapon when it is fully charged \u2014 a slower, committed blow whose shape depends on the weapon. PARRY: raise your shield just as a blow lands, or right-click with a melee weapon when you have no shield in your off hand.",
+    "Stamina (the gold bar above your hunger, shown when not full) is spent only by heavy attacks, weapon parries and blocking hits with a shield. Walking, sprinting, mining and building never use it, and it refills quickly when you pause. Being well fed refills it faster; going hungry slows it."
    ],
    "items": [],
    "see": [
@@ -2587,10 +2586,11 @@
   {
    "id": "defence",
    "cat": "combat",
-   "title": "Dodging, blocking and parrying",
+   "title": "Avoiding, blocking and parrying",
    "icon": "minecraft:shield",
    "keys": [
     "dodge",
+    "avoid",
     "block",
     "parry",
     "shield",
@@ -2599,7 +2599,7 @@
    ],
    "body": [
     "Every dangerous attack is announced: a crouch, a raised arm, a roar, a glow, marks on the ground. Watch for them.",
-    "Ordinary blows can be blocked or parried. Wide sweeping blows can be blocked but not parried. Grabs, charges and crushing slams go through shields \u2014 dodge or get out of the way; a red glow means exactly this. Rings and lines marked on the ground are hazard zones: step out of them (a dodge does not help inside one). Ground waves can be jumped. Projectiles can be blocked, and a shield raised at the right moment deflects them.",
+    "Ordinary blows can be blocked or parried. Wide sweeping blows can be blocked but not parried. Grabs, charges and crushing slams go through shields \u2014 get out of the way (sprint or step aside during the warning); a red glow means exactly this. Rings and lines marked on the ground are hazard zones: step out of them. Ground waves can be jumped. Projectiles can be blocked, and a shield raised at the right moment deflects them.",
     "Blocking with a shield costs stamina for every blow it stops; when stamina runs out your guard breaks for a few seconds."
    ],
    "items": [],
@@ -2621,7 +2621,7 @@
     "poise"
    ],
    "body": [
-    "A successful parry, or dodging a blow at the last moment, gives you an OPENING (shown on the stamina bar): your next hit is a counter for much more damage, and it staggers the foe.",
+    "A successful parry gives you an OPENING (shown on the stamina bar): your next hit is a counter for much more damage, and it staggers the foe.",
     "Hits also wear down a foe's balance: when it breaks, the foe is STAGGERED \u2014 dazed for a moment and taking extra damage. Heavy attacks, hammers, maces and crossbows break balance fastest. A foe that just recovered cannot be staggered again at once. After a big attack most creatures need a moment to recover: that is your chance."
    ],
    "items": [],
@@ -2715,7 +2715,7 @@
     "hard"
    ],
    "body": [
-    "Operators can tune combat in config/underdeep.json: sections 'combat' (dodge, heavy attacks, parry window, stamina, combat assist \u2014 wider dodge and parry windows and longer warnings \u2014 and creature behaviour) and 'bosses' (health, damage, per-player scaling, warning length, revival, arena protection, reset time)."
+    "Operators can tune combat in config/underdeep.json: sections 'combat' (heavy attacks, parry window, stamina, combat assist \u2014 wider parry windows and longer warnings \u2014 and creature behaviour) and 'bosses' (health, damage, per-player scaling, warning length, revival, arena protection, reset time)."
    ],
    "items": [],
    "see": [
@@ -2857,7 +2857,7 @@
     "hotkey"
    ],
    "body": [
-    "H: open this handbook. K: open accessories. Left Alt: dodge. Sneak + attack: heavy attack. L: advancements (vanilla). All keys can be changed in Options > Controls > Underdeep.",
+    "H: open this handbook. K: open accessories. Sneak + attack: heavy attack. L: advancements (vanilla). All keys can be changed in Options > Controls > Underdeep.",
     "Sneak + right-click: quick trade with a merchant, open a pack animal's pack, set a bedroll as your respawn point. Right-click an empty-handed crop: harvest and replant."
    ],
    "items": [],

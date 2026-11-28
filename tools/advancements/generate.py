@@ -343,8 +343,7 @@ adv("expedition", "procession", "encounters", "minecraft:soul_lantern", "Lights 
 tab("combat", "Combat", "minecraft:iron_sword", "Read the blow, answer it, strike back.", "minecraft:textures/block/polished_blackstone_bricks.png")
 adv("combat", "parry", "root", "minecraft:shield", "Not Today", "Parry a blow: raise a shield just in time, or right-click with a weapon", ev("combat_parry"))
 adv("combat", "parry25", "parry", "minecraft:shield", "Steady Hands", "Parry 25 blows", ev("combat_parry", min=25), "goal", xp=40)
-adv("combat", "dodge", "root", "minecraft:feather", "Too Slow", "Dodge an attack at the last moment", ev("combat_perfect_dodge"))
-adv("combat", "dodge25", "dodge", "minecraft:phantom_membrane", "Untouchable", "Dodge 25 attacks at the last moment", ev("combat_perfect_dodge", min=25), "goal", xp=40)
+# "dodge" / "dodge25" removed with the dodge dash (D-092)
 adv("combat", "heavy", "root", "underdeep:steel_warhammer", "Put Your Back Into It", "Land a heavy attack (sneak + attack)", ev("combat_heavy"))
 adv("combat", "styles", "heavy", "underdeep:steel_greatsword", "Weapon Master", "Land heavy attacks with 6 different kinds of weapon",
     ev("combat_heavy", distinct=6), "challenge", xp=80)

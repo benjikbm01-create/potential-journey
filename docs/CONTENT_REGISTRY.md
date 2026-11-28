@@ -383,8 +383,8 @@ robe, armor, farmer, vest, coat).
 ## Stage 10 — Caves, combat, guardians (ids are data/strings; see docs/CAVES.md, docs/COMBAT.md)
 - Terrain: generator version 5 (`UnderdeepTerrain.CAVE_NETWORK_VERSION`); secondary passages and descents (no new
   blocks or biomes). Config `caves` (passageFrequency, descentFrequency).
-- Combat: payloads `underdeep:combat_dodge`, `underdeep:combat_heavy` (C2S), `underdeep:combat_hud`,
-  `underdeep:combat_windup` (S2C); entity `underdeep:creature_spit`; keybind `key.underdeep.dodge` (Left Alt);
+- Combat: payloads `underdeep:combat_heavy` (C2S; `underdeep:combat_dodge` removed in 0.12.4, D-092), `underdeep:combat_hud`,
+  `underdeep:combat_windup` (S2C); entity `underdeep:creature_spit`; keybind `key.underdeep.dodge` removed (D-092);
   mixins `MobStaggerMixin` (common), `HeavyAttackMixin`, `WindupPoseMixin` (client, `underdeep.client.mixins.json`).
   Weapon styles (10) and enemy archetypes (15) are Java enums (`WeaponStyle`, `Archetype`).
 - Guardians: 13 entity types `underdeep:boss_<id>` and `underdeep:boss_projectile` (ids and identities: private

@@ -51,14 +51,13 @@ import java.util.function.ToDoubleFunction;
 
 /**
  * Stage 10 player combat, layered on vanilla combat (attack cooldown, shields, armour, enchantments, durability and
- * health are untouched). Everything that matters is decided on the server: stamina, dodge invulnerability, parry
- * windows, heavy-attack timing and hit detection, counters and stagger. Clients only send intents (dodge with a
- * movement direction, heavy attack) and receive the HUD state and wind-up animations.
+ * health are untouched). Everything that matters is decided on the server: stamina, parry windows, heavy-attack
+ * timing and hit detection, counters and stagger. Clients only send intents (heavy attack) and receive the HUD state
+ * and wind-up animations. The Stage 10 dodge dash was removed at the owner's request (D-092): telegraphed blows are
+ * avoided by moving, blocking or parrying.
  * <ul>
- *   <li>Stamina (0–100) is spent only by dodging, heavy attacks, weapon parries and blocking hits with a shield;
+ *   <li>Stamina (0–100) is spent only by heavy attacks, weapon parries and blocking hits with a shield;
  *   walking, sprinting, mining and building never use it. It regenerates quickly after a short pause.</li>
- *   <li>Dodge (key, default Left Alt): a short dash in the movement direction with a few ticks of invulnerability
- *   against attacks (not against falls, fire or hazards). Avoiding a blow this way opens a counter.</li>
  *   <li>Heavy attack (sneak + attack with a melee weapon): a committed, style-specific blow with wind-up and recovery.</li>
  *   <li>Parry: raise a shield just before a blow, or right-click with a melee weapon (no shield in the off hand). A
  *   parried attacker is staggered and the next hit is a counter (riposte).</li>
@@ -76,7 +75,6 @@ public final class Combat {
     public static final class State {
         public float stamina = MAX_STAMINA;
         long lastSpend = -100;
-        long dodgeUntil, dodgeReady;
         long parryUntil, parryReady;
         boolean parryShield;
         long openingUntil;
@@ -108,11 +106,9 @@ public final class Combat {
         return STATES.computeIfAbsent(p.getUuid(), k -> new State());
     }
 
-    /** Boss hooks: attacks that cannot be parried (must be dodged) and extra stamina drain of heavy blocked blows. */
+    /** Boss hooks: attacks that cannot be parried (must be avoided) and extra stamina drain of heavy blocked blows. */
     public static Predicate<DamageSource> UNPARRYABLE = s -> false;
     public static ToDoubleFunction<DamageSource> BLOCK_DRAIN = s -> 1.0;
-    /** Hazard zones that a dodge does not avoid (step out instead). */
-    public static Predicate<DamageSource> UNDODGEABLE = s -> false;
     /** Bosses decide whether a parry staggers them (their own poise rules). */
     public static java.util.function.BiConsumer<LivingEntity, PlayerEntity> ON_PARRIED = (a, p) -> Poise.damage(a, 999, p, true);
 
@@ -177,11 +173,9 @@ public final class Combat {
     public static void init() {
         CreatureSpit.register();
         UNPARRYABLE = src -> src.getAttacker() instanceof LivingEntity l && CombatGoal.UNPARRYABLE_NOW.contains(l);
-        PayloadTypeRegistry.playC2S().register(Dodge.ID, Dodge.CODEC);
         PayloadTypeRegistry.playC2S().register(Heavy.ID, Heavy.CODEC);
         PayloadTypeRegistry.playS2C().register(Hud.ID, Hud.CODEC);
         PayloadTypeRegistry.playS2C().register(Windup.ID, Windup.CODEC);
-        ServerPlayNetworking.registerGlobalReceiver(Dodge.ID, (p, ctx) -> ctx.server().execute(() -> dodge(ctx.player(), p.forward(), p.sideways())));
         ServerPlayNetworking.registerGlobalReceiver(Heavy.ID, (p, ctx) -> ctx.server().execute(() -> heavy(ctx.player())));
         ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> s.execute(() -> STATES.remove(h.player.getUuid())));
         ServerLivingEntityEvents.ALLOW_DAMAGE.register(Combat::allowDamage);
@@ -200,42 +194,6 @@ public final class Combat {
     static void spend(State s, float amount, long now) {
         s.stamina = Math.max(0, s.stamina - amount);
         s.lastSpend = now;
-    }
-
-    /** Dash direction from yaw and the client's movement input (clamped; backwards when standing still). */
-    public static Vec3d dodgeVelocity(float yaw, float forward, float sideways, boolean onGround) {
-        float f = MathHelper.clamp(forward, -1, 1), s = MathHelper.clamp(sideways, -1, 1);
-        if (Math.abs(f) < 0.1 && Math.abs(s) < 0.1) {
-            f = -1;
-        }
-        double len = Math.sqrt(f * f + s * s);
-        f /= len;
-        s /= len;
-        double rad = Math.toRadians(yaw);
-        double sin = Math.sin(rad), cos = Math.cos(rad);
-        double x = s * cos - f * sin, z = f * cos + s * sin;
-        double speed = 0.92;
-        return new Vec3d(x * speed, onGround ? 0.16 : 0.02, z * speed);
-    }
-
-    public static void dodge(ServerPlayerEntity p, float forward, float sideways) {
-        if (!canAct(p) || !cfg().dodge) {
-            return;
-        }
-        State s = of(p);
-        long now = p.getWorld().getTime();
-        boolean grounded = p.isOnGround() || now - s.lastGround <= 3;
-        if (s.heavyStage == 1 || now < s.dodgeReady || s.stamina < cfg().dodgeStamina || !grounded || p.isTouchingWater() || p.isInLava()) {
-            return;
-        }
-        spend(s, (float) cfg().dodgeStamina, now);
-        s.dodgeUntil = now + cfg().dodgeInvulnerableTicks + (cfg().assist ? 2 : 0);
-        s.dodgeReady = now + 14;
-        p.setVelocity(dodgeVelocity(p.getYaw(), forward, sideways, p.isOnGround()));
-        p.velocityModified = true;
-        ServerWorld w = p.getServerWorld();
-        w.spawnParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.1, p.getZ(), 6, 0.25, 0.02, 0.25, 0.02);
-        w.playSound(null, p.getBlockPos(), SoundEvents.ENTITY_GOAT_LONG_JUMP, SoundCategory.PLAYERS, 0.5f, 1.4f);
     }
 
     public static void heavy(ServerPlayerEntity p) {
@@ -395,10 +353,6 @@ public final class Combat {
 
     // ---------------------------------------------------------------------------------------------- damage
 
-    static boolean dodgeable(DamageSource src) {
-        return src.getAttacker() != null || src.isIn(DamageTypeTags.IS_PROJECTILE) || src.isIn(DamageTypeTags.IS_EXPLOSION);
-    }
-
     static boolean inFront(PlayerEntity p, Entity from) {
         Vec3d to = from.getPos().subtract(p.getPos()).multiply(1, 0, 1);
         if (to.lengthSquared() < 0.01) {
@@ -414,15 +368,6 @@ public final class Combat {
         State s = of(p);
         long now = p.getWorld().getTime();
         ServerWorld w = p.getServerWorld();
-        if (s.dodgeUntil >= now && dodgeable(src) && !UNDODGEABLE.test(src)) {
-            Entity a = src.getAttacker();
-            if (a != null && a.squaredDistanceTo(p) < 64 && s.openingUntil < now) {
-                s.openingUntil = now + 20;
-                Advancements.event(p, "combat_perfect_dodge", a.getType().getUntranslatedName());
-            }
-            w.spawnParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 4, 0.3, 0.3, 0.3, 0.01);
-            return false;
-        }
         Entity direct = src.getSource();
         LivingEntity attacker = src.getAttacker() instanceof LivingEntity l ? l : null;
         if (s.parryUntil >= now && direct != null && !UNPARRYABLE.test(src) && inFront(p, direct)) {
@@ -616,10 +561,5 @@ public final class Combat {
                 ServerPlayNetworking.send(o, payload);
             }
         }
-    }
-
-    /** For tests and companions: whether an entity is inside its dodge invulnerability. */
-    public static boolean dodging(PlayerEntity p) {
-        return of(p).dodgeUntil >= p.getWorld().getTime();
     }
 }

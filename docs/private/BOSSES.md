@@ -4,6 +4,10 @@ Never quote this file in public docs, reports, commit messages, Handbook text or
 discovery. Code: `src/main/java/dev/underdeep/boss/` (framework + brains), lair layouts in `boss/Lairs*.java`,
 models/textures/lang in `tools/assets/stage10.py`.
 
+**D-092 (0.12.4): the player dodge dash was removed.** Wherever this file says "dodge", read "move out of reach or
+aside during the wind-up". Wind-ups were not lengthened; re-check fairness of charges, grabs and the red-glow thrusts in
+playtests.
+
 ## 1. The truth behind the ending
 The Vaultwrights' crystal engines were never only diggers: they draw warmth from **the Sleeper**, a vast being
 coiled beneath the Abyss lava sea, and their hum keeps it dreaming. Sculk is the residue of its dreams; the Silent

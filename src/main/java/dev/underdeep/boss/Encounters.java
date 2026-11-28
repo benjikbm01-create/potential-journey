@@ -252,8 +252,6 @@ public final class Encounters {
                     parried.accept(attacker, p);
                 }
             };
-            var undodge = dev.underdeep.combat.Combat.UNDODGEABLE;
-            dev.underdeep.combat.Combat.UNDODGEABLE = s -> BossDamage.undodgeable(s) || undodge.test(s);
         }
     }
 

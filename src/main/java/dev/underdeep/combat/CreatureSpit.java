@@ -18,7 +18,7 @@ import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
 
-/** A spitter's venom glob: a visible, dodgeable and shield-blockable projectile. */
+/** A spitter's venom glob: a visible, avoidable and shield-blockable projectile. */
 public class CreatureSpit extends ThrownItemEntity {
     public static EntityType<CreatureSpit> TYPE;
 

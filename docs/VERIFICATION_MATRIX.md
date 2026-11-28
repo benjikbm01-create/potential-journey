@@ -35,7 +35,7 @@ status appear here.
 | Equipment | Materials, tiers, upgrades, salvage | Verified (static + server) | S `audit`: 751/751 obtainable; equipment checks | Untested | Item components | — |
 | Guide | Handbook, advancements | Partly verified | S `audit` (link/id checks); handbook content generated from data | — | Per player | Search/navigation UI not driven by a human |
 | Exploration | Ruins, landmarks, dungeons, secrets | Verified (mechanics) | S `stage9`: 228 layouts, 180/180 seals, placement density (778 sites within 2 km) | Untested | Saved | Mineable puzzle elements: softlock risk to check (private) |
-| Combat | Stamina, dodge, heavy attacks, parries, archetypes | Partly verified | S* `stage10` (64/64) | Latency untested | — | Feel not tested by a human |
+| Combat | Stamina, heavy attacks, parries, archetypes (dodge removed, D-092) | Partly verified | S* `stage10` (64/64) | Latency untested | — | Feel not tested by a human |
 | Guardians | 13 encounters, lairs, final progression, ending | Partly verified | S* `stage10`: every guardian defeated by the harness; door/ending fixtures (private details) | Scaling checked only by fixture | Claims saved | Balance and fun untested; models need redesign |
 | Audio | 73-track soundtrack, music director | Verified (region context) | C: audio capture, 175 s continuous, 5 crossfades | — | — | Combat, guardian and settlement music contexts not exercised in game |
 | Visuals | Creature models (60) | Verified | C zoo screenshots, previews | — | — | — |

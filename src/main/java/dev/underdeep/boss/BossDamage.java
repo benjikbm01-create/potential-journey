@@ -15,9 +15,9 @@ import net.minecraft.world.World;
  * <ul>
  *   <li>STRIKE — block or parry (ordinary blows);</li>
  *   <li>SWEEP — block, not parry (wide or heavy blows: parrying a wall of force does not work);</li>
- *   <li>CRUSH — dodge or move away (grabs, charges, slams: shields do not stop them);</li>
+ *   <li>CRUSH — move away (grabs, charges, slams: shields do not stop them);</li>
  *   <li>SPELL — block (projectiles, breath), parry deflects only with a raised shield;</li>
- *   <li>AURA — hazard zones: step out (dodging through them does not help).</li>
+ *   <li>AURA — hazard zones: step out.</li>
  * </ul>
  */
 public enum BossDamage {
@@ -45,10 +45,6 @@ public enum BossDamage {
     public static boolean unparryable(DamageSource s) {
         BossDamage d = of(s);
         return d == SWEEP || d == CRUSH || d == AURA || d == SPELL && !(s.getSource() instanceof BossProjectile);
-    }
-
-    public static boolean undodgeable(DamageSource s) {
-        return of(s) == AURA;
     }
 
     /** Extra stamina drain when a shield blocks this attack. */

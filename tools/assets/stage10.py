@@ -904,7 +904,6 @@ def main(lang_in=None):
     lang[f"entity.{NS}.creature_spit"] = "Venom Spit"
     lang["death.attack.underdeep.boss"] = "%1$s was slain by %2$s"
     lang["death.attack.underdeep.boss.player"] = "%1$s was slain by %2$s while fighting %3$s"
-    lang["key.underdeep.dodge"] = "Dodge"
     print(f"stage 10: {len(LAIRS)} lair families, {len(acc)} heirloom accessories, {len(weap)} heirloom weapons, {len(ups)} guardian upgrade kits, "
           f"{len(BOSSES)} boss rigs ({parts} parts), {len(blocks)} lair blocks")
     return lang

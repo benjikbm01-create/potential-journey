@@ -570,13 +570,12 @@ page("warding", "explore", "Safe camps", "underdeep:warding_bell", [
 
 # ------------------------------------------------------------------------------------------------ Combat (Stage 10)
 page("combat_basics", "combat", "Fighting well", "minecraft:iron_sword", [
-    "Ordinary attacks work as always. On top of them: DODGE (Left Alt) dashes in the direction you are moving (backwards if standing"
-    " still) and for a moment blows cannot touch you. HEAVY ATTACK: sneak and attack with a melee weapon when it is fully charged — a"
+    "Ordinary attacks work as always. On top of them: HEAVY ATTACK: sneak and attack with a melee weapon when it is fully charged — a"
     " slower, committed blow whose shape depends on the weapon. PARRY: raise your shield just as a blow lands, or right-click with a melee"
     " weapon when you have no shield in your off hand.",
-    "Stamina (the gold bar above your hunger, shown when not full) is spent only by dodging, heavy attacks, weapon parries and blocking"
+    "Stamina (the gold bar above your hunger, shown when not full) is spent only by heavy attacks, weapon parries and blocking"
     " hits with a shield. Walking, sprinting, mining and building never use it, and it refills quickly when you pause. Being well fed"
-    " refills it faster; going hungry slows it."], keys=["combat", "fight", "dodge", "heavy", "parry", "stamina", "controls"],
+    " refills it faster; going hungry slows it."], keys=["combat", "fight", "heavy", "parry", "stamina", "controls"],
      see=["weapon_styles", "defence", "counters"])
 page("weapon_styles", "combat", "Weapon styles", "underdeep:steel_greatsword", [
     "Sword: balanced; the longest parry window and the strongest riposte. Dagger: fast; +50% from behind or against a staggered foe;"
@@ -587,16 +586,16 @@ page("weapon_styles", "combat", "Weapon styles", "underdeep:steel_greatsword", [
     " raising it in time. Heavy attacks cost stamina and leave you briefly open afterwards: they are strong, not free. Taking a solid hit"
     " while winding one up interrupts it."], keys=["sword", "dagger", "greatsword", "spear", "warhammer", "battleaxe", "mace", "bow", "crossbow", "style"],
      see=["combat_basics"])
-page("defence", "combat", "Dodging, blocking and parrying", "minecraft:shield", [
+page("defence", "combat", "Avoiding, blocking and parrying", "minecraft:shield", [
     "Every dangerous attack is announced: a crouch, a raised arm, a roar, a glow, marks on the ground. Watch for them.",
     "Ordinary blows can be blocked or parried. Wide sweeping blows can be blocked but not parried. Grabs, charges and crushing slams"
-    " go through shields — dodge or get out of the way; a red glow means exactly this. Rings and lines marked on the ground are hazard"
-    " zones: step out of them (a dodge does not help inside one). Ground waves can be jumped. Projectiles can be blocked, and a shield"
+    " go through shields — get out of the way (sprint or step aside during the warning); a red glow means exactly this. Rings and"
+    " lines marked on the ground are hazard zones: step out of them. Ground waves can be jumped. Projectiles can be blocked, and a shield"
     " raised at the right moment deflects them.",
     "Blocking with a shield costs stamina for every blow it stops; when stamina runs out your guard breaks for a few seconds."],
-     keys=["dodge", "block", "parry", "shield", "telegraph", "guard"], see=["counters"])
+     keys=["dodge", "avoid", "block", "parry", "shield", "telegraph", "guard"], see=["counters"])
 page("counters", "combat", "Openings, counters and stagger", "minecraft:golden_sword", [
-    "A successful parry, or dodging a blow at the last moment, gives you an OPENING (shown on the stamina bar): your next hit is a"
+    "A successful parry gives you an OPENING (shown on the stamina bar): your next hit is a"
     " counter for much more damage, and it staggers the foe.",
     "Hits also wear down a foe's balance: when it breaks, the foe is STAGGERED — dazed for a moment and taking extra damage. Heavy"
     " attacks, hammers, maces and crossbows break balance fastest. A foe that just recovered cannot be staggered again at once."
@@ -624,8 +623,8 @@ page("guardians", "combat", "Guardians", "minecraft:wither_skeleton_skull", [
     " lair holds a single heirloom for the whole world. A defeated guardian can be challenged again for smaller rewards."],
      keys=["boss", "guardian", "altar", "lair", "revive", "downed", "reward"], see=["combat_prep", "underdeep_goal"])
 page("combat_settings", "combat", "Difficulty and assistance", "minecraft:redstone", [
-    "Operators can tune combat in config/underdeep.json: sections 'combat' (dodge, heavy attacks, parry window, stamina, combat assist —"
-    " wider dodge and parry windows and longer warnings — and creature behaviour) and 'bosses' (health, damage, per-player scaling,"
+    "Operators can tune combat in config/underdeep.json: sections 'combat' (heavy attacks, parry window, stamina, combat assist —"
+    " wider parry windows and longer warnings — and creature behaviour) and 'bosses' (health, damage, per-player scaling,"
     " warning length, revival, arena protection, reset time)."], keys=["difficulty", "assist", "config", "easy", "hard"], see=["settings"])
 
 # ------------------------------------------------------------------------------------------------ Beating Underdeep (Stage 10)
@@ -661,7 +660,7 @@ page("progress_beaten", "progress", "After the end", "minecraft:nether_star", [
 
 # ------------------------------------------------------------------------------------------------ Controls
 page("controls", "controls", "Controls", "minecraft:comparator", [
-    "H: open this handbook. K: open accessories. Left Alt: dodge. Sneak + attack: heavy attack. L: advancements (vanilla). All keys can be changed in Options > Controls > Underdeep.",
+    "H: open this handbook. K: open accessories. Sneak + attack: heavy attack. L: advancements (vanilla). All keys can be changed in Options > Controls > Underdeep.",
     "Sneak + right-click: quick trade with a merchant, open a pack animal's pack, set a bedroll as your respawn point. Right-click an"
     " empty-handed crop: harvest and replant."], keys=["keys", "keybind", "controls", "hotkey"], see=["settings"])
 page("settings", "controls", "Settings", "minecraft:redstone", [

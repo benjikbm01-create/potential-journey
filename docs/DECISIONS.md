@@ -534,3 +534,12 @@ only once a plan is ready. This removed 0.5 s ticks; settlements appear a few se
   production JAR (`scripts/server_compat.sh`, `scripts/prod_client.sh`).
 - Loom's development client remaps mod mixins differently: Sodium fails there, but not in production. Its results are
   not used for compatibility.
+
+## D-092 The dodge dash is removed (Stage 12, owner's request)
+- The owner found the Left Alt dodge (dash + 7 ticks of invulnerability) too strong. It is removed completely: key,
+  `underdeep:combat_dodge` payload, server logic, config keys `dodge`/`dodgeStamina`/`dodgeInvulnerableTicks` (old
+  config files still load; Gson ignores the keys), the "Too Slow"/"Untouchable" advancements and the Handbook text.
+- Attacks that were designed to be dodged (charges, grabs, crushing slams) keep their wind-ups: players avoid them by
+  moving out of reach or aside, as with creature attacks (a blow lands only if the target is still in reach when it
+  resolves). Guardian balance without the dodge has not been playtested.
+

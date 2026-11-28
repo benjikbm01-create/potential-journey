@@ -22,7 +22,7 @@ import java.util.Map;
  * stagger); the shield is the defensive style.
  *
  * @param windup      ticks between committing and the hit (server-timed)
- * @param recovery    ticks after the hit before the next heavy attack, dodge or parry
+ * @param recovery    ticks after the hit before the next heavy attack or parry
  * @param mult        damage multiplier of the heavy hit (applied to the normal attack)
  * @param reach       reach of the heavy hit in blocks
  * @param arc         half-angle of the heavy hit in degrees (cone in front)
