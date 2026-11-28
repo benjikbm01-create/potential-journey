@@ -64,6 +64,8 @@ behaviour, but no lairs — Underdeep can only be beaten in a v5 world. Install 
   - No new world needed.
 - `underdeep-0.12.3-stage12-checkpoint.jar`: fixes 9 lair and mechanism blocks (15 models) that showed the
   magenta/black missing texture in the inventory and when placed (UD-009). No new world needed. Replaces 0.12.2.
+- `underdeep-0.12.4-stage12-checkpoint.jar`: removes the dodge dash (Left Alt) at the owner's request (D-092); attacks
+  are avoided by moving, blocking or parrying. Install on the server and every client. No new world needed. Replaces 0.12.3.
 
 - `underdeep-0.12.2-stage12-checkpoint.jar` (Stage 12 checkpoint, not a release candidate):
   - fixes the 0.5 s lag spikes when settlements come into range;

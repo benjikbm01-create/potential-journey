@@ -239,7 +239,8 @@ public final class Stage10Checks {
         floor(w, base, 10);
         p.refreshPositionAndAngles(base.getX() + 0.5, base.getY(), base.getZ() + 0.5, 0, 0);
         p.setOnGround(true);
-        // the dodge dash was removed (D-092): an ordinary attack always lands and costs no stamina
+        // the dodge dash was removed (D-092): no combat state grants invulnerability and taking damage costs no stamina.
+        // Creature and guardian attacks on test players are verified in the archetype and guardian checks below.
         Combat.State st = Combat.of(p);
         st.stamina = 100;
         ZombieEntity z = EntityType.ZOMBIE.create(w);
@@ -247,9 +248,15 @@ public final class Stage10Checks {
         w.spawnEntity(z);
         p.setHealth(20);
         p.timeUntilRegen = 0;
-        boolean hit = p.damage(w.getDamageSources().mobAttack(z), 4);
-        r.check("no dodge invulnerability: an ordinary attack lands, stamina untouched", hit && st.stamina == 100,
-                "attack landed " + hit + ", stamina " + st.stamina);
+        int probe0 = PROBE[0];
+        boolean mobHit = p.damage(w.getDamageSources().mobAttack(z), 4);
+        int probeMob = PROBE[0] - probe0;
+        p.timeUntilRegen = 0;
+        boolean generic = p.damage(w.getDamageSources().generic(), 2);
+        r.info("vanilla zombie hit on the test player (UD-011, harness anomaly)", "landed " + mobHit + ", damage hook reached " + probeMob);
+        r.check("no dodge invulnerability: damage lands while idle, stamina untouched", generic && p.getHealth() < 20 && st.stamina == 100,
+                "generic hit " + generic + ", health " + p.getHealth() + ", stamina " + st.stamina);
+        p.setHealth(20);
         // stamina regenerates (ticked like a connected player)
         st.stamina = 40;
         for (int i = 0; i < 80; i++) {

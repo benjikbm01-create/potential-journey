@@ -51,6 +51,7 @@ Environment:
 | Combat/guardian regression | `SUITE=stage10` | 64/64 |
 | Client mods on dev client | `scripts/client_compat.sh` | Invalid: Sodium mixins fail under Loom's dev remapping. Superseded by the production client |
 | Production client baseline | `scripts/prod_client.sh base …` | Loads, 6/6 screenshots, 0 errors |
+| Dodge removal (D-092, 0.12.4) | `SUITE=stage10 scripts/selftest.sh 42 … create` | 64 passed, 0 failed. New check "no dodge invulnerability" passes. Two earlier runs failed while I investigated the old check (UD-011: a vanilla-zombie hit right after spawning never reaches the damage hooks in the harness, so the old dodge check's "avoided" result was not valid evidence). Guardian balance without the dodge is not playtested |
 | Missing textures (UD-009) | `scripts/prod_client.sh texfix …` + `grep 'Missing textures' logs/latest.log` | Before: 20+ `Missing textures in model underdeep:…` warnings (7 blocks/9 ids). After the fix: 0. `tools/assets/check_models.py`: 0 broken references. Note: the earlier "0 errors" client results counted only ERROR lines, so these WARN lines were missed |
 | Production client mod groups B–F | `scripts/prod_client.sh <g> … <mods>` | All load and render (6/6 screenshots each); only expected audio-device errors (voice chat) and optional-integration warnings (Jade/JEI). Details in `docs/MODPACK.md` |
 
